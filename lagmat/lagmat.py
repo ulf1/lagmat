@@ -61,7 +61,7 @@ def lagmat_rows(A: np.array, lags: list):
         j = i * n_rows
         k = j + n_rows  # (i+1) * n_rows
         # number cols of A
-        nc = n_cols - l
+        nc = max(0, n_cols - l)
         # Copy
         B[j:k, l:] = A[:, :nc]
     return B
@@ -80,7 +80,7 @@ def lagmat_cols(A: np.array, lags: list):
         j = i * n_cols
         k = j + n_cols  # (i+1) * ncols
         # number rows of A
-        nl = n_rows - l
+        nl = max(0, n_rows - l)
         # Copy
         B[l:, j:k] = A[:nl, :]
     return B
